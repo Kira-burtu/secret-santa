@@ -64,26 +64,29 @@ class _SantaState extends State<Santa> {
                 )
                 .toList()
           : <Friend>[];
-      if (mounted)
+      if (mounted) {
         setState(() {
           _file = file;
           _friends = friends;
           _loadError = null;
           _busy = false;
         });
+      }
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(() {
           _loadError = 'Не удалось прочитать список участников.';
           _busy = false;
         });
+      }
     }
   }
 
   void _message(String message) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));
+    }
   }
 
   Future<void> _save(List<Friend> friends) async {
