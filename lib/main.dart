@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 const android = MethodChannel('com.vensar7.secret_santa/phone');
-const page = 'https://vensar7.github.io/secret-santa/';
+const page = 'https://kira-burtu.github.io/secret-santa/';
 
 void main() => runApp(
   MaterialApp(
