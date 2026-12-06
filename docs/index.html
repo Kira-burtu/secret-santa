@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Тайный Санта</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; min-height: 100dvh; display: grid; place-items: center;
+      padding: 1.25rem; background: #e6f4ea; color: #173c31; font: 1rem system-ui, sans-serif }
+    main { width: min(100%, 28rem); padding: 2rem; background: white; border-radius: 1.5rem;
+      text-align: center; box-shadow: 0 1rem 3rem #173c311a }
+    h1 { margin: 0 0 1.5rem; font-size: 1.75rem }
+    strong { display: block; font-size: 2rem; margin-top: .5rem; overflow-wrap: anywhere }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>🎁 Тайный Санта</h1>
+    <p id="missing">Откройте персональную ссылку из SMS.</p>
+    <p id="gift" hidden>Вы дарите подарок<strong id="name"></strong></p>
+  </main>
+  <script>
+    const name = new URLSearchParams(location.hash.slice(1)).get('to')?.trim();
+    if (name) {
+      document.getElementById('name').textContent = name;
+      document.getElementById('gift').hidden = false;
+      document.getElementById('missing').hidden = true;
+    }
+  </script>
+</body>
+</html>
